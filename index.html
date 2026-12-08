@@ -2,8 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101820">
+<meta name="description" content="Remettez en état un atelier lunaire et bâtissez une chaîne industrielle à travers dix mondes du Système solaire.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Atelier Lune">
 <title>Atelier de la Lune</title>
 <style>
 :root{color-scheme:dark;--ink:#f3f0e9;--muted:#a6b0b4;--dim:#94a1a5;--night:#101820;--panel:#17232b;--panel-2:#1d2b33;--line:#30414a;--lime:#d8f278;--orange:#f3a75c;--cyan:#83d7d2;--red:#ef8e79;--shadow:0 12px 32px #07101566;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
@@ -14,7 +22,7 @@
 .zone-list{padding:0 10px 12px}.zone{width:100%;text-align:left;border:0;border-radius:8px;background:transparent;padding:12px 10px;display:flex;align-items:center;gap:11px;cursor:pointer;color:var(--muted);transition:background .16s ease,color .16s ease}.zone:hover{background:#ffffff07;color:var(--ink)}.zone.active{background:#d8f27812;color:var(--ink)}.zone-icon{width:33px;height:33px;border:1px solid #3a4b51;border-radius:8px;display:grid;place-items:center;flex:none}.zone.active .zone-icon{border-color:#d8f27855;color:var(--lime)}.zone-title{font-size:12px;font-weight:570}.zone-state{display:block;color:var(--dim);font-size:12px;margin-top:4px}.zone.active .zone-state{color:var(--lime)}.zone-lock{margin-left:auto;color:var(--dim)}.zone-progress{margin:8px 18px 18px;padding-top:16px;border-top:1px solid var(--line)}.progress-row{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.progress-track{height:5px;background:#0d151b;border-radius:6px;margin-top:9px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--lime);border-radius:6px;transition:width .35s ease}.zone-note{font-size:12px;line-height:1.5;color:var(--dim);margin-top:9px}
 .workshop{display:flex;flex-direction:column;min-height:490px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.workshop-head{padding:18px 20px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative;z-index:2}.workshop-title{font-size:19px;font-weight:630;letter-spacing:-.035em;margin:0}.workshop-description{color:var(--muted);font-size:12px;margin:6px 0 0}.day-label{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 8px;white-space:nowrap}.moon-scene{position:relative;flex:1;min-height:245px;margin:4px 12px 0;display:grid;place-items:center;overflow:hidden}.moon-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10182033 0%,transparent 35%,#10182066 100%);z-index:1;pointer-events:none}.scene-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}.scene-markers{position:absolute;inset:0;z-index:2;pointer-events:none}.scene-marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.82;transition:opacity .2s ease}.scene-marker i{width:26px;height:26px;display:grid;place-items:center;border:1px solid #dce5e2;border-radius:50%;background:#101820d9;color:#f3f0e9;font-size:10px;font-style:normal;font-variant-numeric:tabular-nums}.scene-marker b{padding:3px 6px;border-radius:4px;background:#101820dc;color:#f3f0e9;font-size:11px;font-weight:550;white-space:nowrap}.scene-marker.current{opacity:1}.scene-marker.current i{border-color:var(--orange);color:var(--orange)}.scene-marker.restored{opacity:.9}.scene-marker.restored i{border-color:var(--lime);color:var(--lime)}.moon-caption{position:absolute;left:12px;bottom:10px;z-index:2;color:#edf0e9;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px #101820}
 .action-area{position:relative;z-index:2;padding:0 20px 19px}.repair-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.repair-copy strong{font-size:12px;font-weight:610}.repair-copy span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.repair-bar{height:4px;background:#0f171d;border-radius:5px;margin-top:8px;overflow:hidden;max-width:290px}.repair-bar span{height:100%;display:block;background:var(--orange);transition:width .3s ease}.repair-button{border:1px solid #f3a75c66;background:#f3a75c12;color:#ffd2a2;border-radius:7px;padding:8px 11px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}.repair-button:hover:not(:disabled){background:#f3a75c22;border-color:var(--orange)}button:disabled{opacity:.55;cursor:not-allowed}.mine-button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d8f27855;border-radius:9px;background:var(--lime);color:#182018;font-size:13px;font-weight:720;padding:12px 16px;cursor:pointer;transition:transform .12s ease,filter .12s ease}.mine-button:hover{filter:brightness(1.05);transform:translateY(-1px)}.mine-button:active{transform:translateY(1px)}.click-hint{text-align:center;color:var(--dim);font-size:12px;margin-top:8px}
-.side-column{display:flex;flex-direction:column;gap:16px}.production-panel{flex:1}.production-list{padding:0 12px 12px}.machine{padding:12px 7px;border-top:1px solid #2c3b43;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center}.machine:first-child{border-top:0}.machine-visual{width:42px;height:42px;border:1px solid #405057;border-radius:7px;background-color:#101820;background-image:url('lunar-machines.png');background-size:200% 200%;background-repeat:no-repeat}.machine-visual.drill,.machine-visual.laser{background-position:0 0}.machine-visual.rover,.machine-visual.crawler{background-position:100% 0}.machine-visual.smelter{background-position:0 100%}.machine-visual.assembler,.machine-visual.fabricator{background-position:100% 100%}.machine-title{font-size:12px;font-weight:590}.machine-meta{font-size:12px;color:var(--muted);margin-top:4px}.machine-count{color:var(--cyan);font-size:12px;font-variant-numeric:tabular-nums;margin-left:4px}.machine-buy{min-width:72px;text-align:right}.machine-price{font-size:12px;color:var(--muted);white-space:nowrap;margin-bottom:6px;font-variant-numeric:tabular-nums}.buy-button{background:#25353c;border:1px solid #3b5057;border-radius:6px;color:var(--ink);padding:6px 9px;font-size:12px;cursor:pointer;white-space:nowrap}.buy-button:hover:not(:disabled){background:#30444b;border-color:#6a8587}.buy-button.affordable{border-color:#83d7d277;color:#b6efdf}.log-panel{padding-bottom:10px}.log-list{list-style:none;padding:0 18px;margin:0}.log-list li{font-size:12px;line-height:1.45;color:var(--muted);padding:7px 0;border-top:1px solid #2b3940}.log-list li:first-child{border:0}.log-time{color:var(--dim);font-variant-numeric:tabular-nums;margin-right:7px}.toast{position:fixed;left:50%;bottom:22px;z-index:5;transform:translate(-50%,18px);opacity:0;background:#e6efcc;color:#1c261c;padding:11px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:12px;font-weight:580;pointer-events:none;transition:opacity .2s ease,transform .2s ease}.toast.show{opacity:1;transform:translate(-50%,0)}.prestige{display:none;margin:0 18px 16px;padding:12px;border:1px solid #f3a75c55;border-radius:8px;background:#f3a75c0c}.prestige.show{display:block}.prestige p{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 10px}.prestige button{width:100%;border:1px solid #f3a75c77;border-radius:6px;background:#f3a75c18;color:#ffd2a2;padding:8px;font-size:12px;cursor:pointer}.offline{display:none;background:#d8f27812;border:1px solid #d8f27844;border-radius:8px;padding:10px 12px;margin:0 0 14px;color:#e3edcc;font-size:12px;line-height:1.45}.offline.show{display:block}.offline strong{color:var(--lime)}
+.side-column{display:flex;flex-direction:column;gap:16px}.production-panel{flex:1}.production-list{padding:0 12px 12px}.machine{padding:12px 7px;border-top:1px solid #2c3b43;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center}.machine:first-child{border-top:0}.machine-visual{width:42px;height:42px;border:1px solid #405057;border-radius:7px;background-color:#101820;background-image:url('lunar-machines.webp');background-size:200% 200%;background-repeat:no-repeat}.machine-visual.drill,.machine-visual.laser{background-position:0 0}.machine-visual.rover,.machine-visual.crawler{background-position:100% 0}.machine-visual.smelter{background-position:0 100%}.machine-visual.assembler,.machine-visual.fabricator{background-position:100% 100%}.machine-title{font-size:12px;font-weight:590}.machine-meta{font-size:12px;color:var(--muted);margin-top:4px}.machine-count{color:var(--cyan);font-size:12px;font-variant-numeric:tabular-nums;margin-left:4px}.machine-buy{min-width:72px;text-align:right}.machine-price{font-size:12px;color:var(--muted);white-space:nowrap;margin-bottom:6px;font-variant-numeric:tabular-nums}.buy-button{background:#25353c;border:1px solid #3b5057;border-radius:6px;color:var(--ink);padding:6px 9px;font-size:12px;cursor:pointer;white-space:nowrap}.buy-button:hover:not(:disabled){background:#30444b;border-color:#6a8587}.buy-button.affordable{border-color:#83d7d277;color:#b6efdf}.log-panel{padding-bottom:10px}.log-list{list-style:none;padding:0 18px;margin:0}.log-list li{font-size:12px;line-height:1.45;color:var(--muted);padding:7px 0;border-top:1px solid #2b3940}.log-list li:first-child{border:0}.log-time{color:var(--dim);font-variant-numeric:tabular-nums;margin-right:7px}.toast{position:fixed;left:50%;bottom:22px;z-index:5;transform:translate(-50%,18px);opacity:0;background:#e6efcc;color:#1c261c;padding:11px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:12px;font-weight:580;pointer-events:none;transition:opacity .2s ease,transform .2s ease}.toast.show{opacity:1;transform:translate(-50%,0)}.prestige{display:none;margin:0 18px 16px;padding:12px;border:1px solid #f3a75c55;border-radius:8px;background:#f3a75c0c}.prestige.show{display:block}.prestige p{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 10px}.prestige button{width:100%;border:1px solid #f3a75c77;border-radius:6px;background:#f3a75c18;color:#ffd2a2;padding:8px;font-size:12px;cursor:pointer}.offline{display:none;background:#d8f27812;border:1px solid #d8f27844;border-radius:8px;padding:10px 12px;margin:0 0 14px;color:#e3edcc;font-size:12px;line-height:1.45}.offline.show{display:block}.offline strong{color:var(--lime)}
 .sound-button{display:flex;align-items:center;gap:7px;font-size:12px;padding:8px 11px}.sound-button .wave-off{display:none}.sound-button.muted .wave-on{display:none}.sound-button.muted .wave-off{display:block}.sound-button.muted{color:var(--dim)}
 .resources.boosted .resource-rate{color:var(--lime)}.resource-value{transform-origin:left center}.resource-value.bump{animation:bump .28s ease-out}@keyframes bump{40%{transform:scale(1.07)}}
 .head-chips{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}.boost-chip{display:inline-flex;align-items:center;font-size:12px;font-weight:620;color:#e6f5b5;border:1px solid #d8f27888;background:#d8f27814;border-radius:999px;padding:5px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}.boost-chip[hidden]{display:none}.boost-chip.bump{animation:bump .4s ease-out}
@@ -59,7 +67,7 @@
 .machine.locked .machine-visual{opacity:.45;filter:grayscale(.7)}
 .machine.locked .machine-meta{color:var(--orange)}
 .machine.locked .buy-button{opacity:.6;cursor:not-allowed}
-.machine-visual.refinery,.machine-visual.massdriver,.machine-visual.reactor,.machine-visual.forge{background-image:url('lunar-machines-2.png')}
+.machine-visual.refinery,.machine-visual.massdriver,.machine-visual.reactor,.machine-visual.forge{background-image:url('lunar-machines-2.webp')}
 .machine-visual.refinery{background-position:0 0}
 .machine-visual.massdriver{background-position:100% 0}
 .machine-visual.reactor{background-position:0 100%}
@@ -230,6 +238,12 @@ html,body{height:100%}body{overflow:hidden}
 @media (max-height:520px){.resource>div:nth-child(2),.import-meta .resource-rate{display:none}.app:has(.layout[data-view=missions]) .world-bar,.app:has(.layout[data-view=machines]) .world-bar{display:none}.resource-watch{display:none}.production-panel .panel-heading{padding:8px 15px 6px}.production-panel .eyebrow{display:none}.panel-tabs{margin-bottom:6px}.action-area{width:300px}.repair-row{flex-direction:column;align-items:stretch;gap:6px;margin-bottom:8px}.repair-button{max-width:none;white-space:normal}.repair-bar{max-width:none}}
 
 .repair-copy .repair-bar span{margin-top:0}
+/* v17 : application mobile */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,canvas,.moon-scene{touch-action:manipulation}
+.app{padding-top:env(safe-area-inset-top)}
+@media (orientation:portrait),(max-width:899px),(max-height:520px){.app{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
 </style>
 </head>
 <body>
@@ -257,7 +271,7 @@ html,body{height:100%}body{overflow:hidden}
     <div class="workshop-head"><div><span class="eyebrow" id="sectorLabel">Secteur 01 · Cratère Shackleton</span><h1 class="workshop-title" id="workshopTitle">Un monde à réparer</h1><p class="workshop-description" id="workshopDescription">Récupérez les premiers débris pour réveiller l’atelier.</p></div><div class="head-chips"><span class="world-trait" id="worldTrait" hidden></span><span class="boost-chip" id="boostChip" role="status" hidden></span><span class="day-label" id="moonDay">Cycle 01</span></div></div>
     <div class="moon-scene" aria-label="Illustration de l’atelier lunaire de Shackleton">
       <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
-      <img class="scene-art" src="lunar-workshop.png" alt="Atelier de réparation, rover et dôme sous la Terre, au bord du cratère Shackleton">
+      <img class="scene-art" src="lunar-workshop.webp" alt="Atelier de réparation, rover et dôme sous la Terre, au bord du cratère Shackleton">
       <div class="scene-markers" aria-hidden="true">
         <span class="scene-marker" id="site0" style="--x:31%;--y:67%"><i>01</i><b>Atelier</b></span>
         <span class="scene-marker" id="site1" style="--x:92%;--y:27%"><i>02</i><b>Relais</b></span>
@@ -335,8 +349,14 @@ html,body{height:100%}body{overflow:hidden}
     adsenseClient:'',       // identifiant Google AdSense « ca-pub-… » (H5 Games Ads)
     adTest:false,           // true pour recevoir des publicités de test Google
     founderPaymentUrl:'',   // lien de paiement Stripe ; succès à rediriger vers index.html?soutien=merci
-    founderPrice:'4,99 €'
+    founderPrice:'4,99 €',
+    // Application mobile (Capacitor) : AdMob remplace AdSense, la boutique du store remplace Stripe.
+    // Identifiants de test Google tant que le compte AdMob n'est pas créé.
+    admobRewarded:{android:'ca-app-pub-3940256099942544/5224354917',ios:'ca-app-pub-3940256099942544/1712485313'},
+    admobTest:true
   };
+  const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+  const PLUGINS=NATIVE&&window.Capacitor.Plugins||{};
   const SHOP_KEY='atelier-lune-shop-v1',AD_BOOST_MS=3600e3,AD_BOOST_MAX=6*3600e3,DELIVERY_COOLDOWN=20*60e3,FOUNDER_MULT=1.5;
   const shop=(()=>{const base={founder:false,adBoostUntil:0,deliveryAt:0,ads:0};try{return {...base,...JSON.parse(localStorage.getItem(SHOP_KEY)||'{}')}}catch{return base}})();
   const saveShop=()=>{try{localStorage.setItem(SHOP_KEY,JSON.stringify(shop))}catch{}};
@@ -557,7 +577,7 @@ html,body{height:100%}body{overflow:hidden}
   const quad=(a,c,b,e)=>(1-e)*(1-e)*a+2*(1-e)*e*c+e*e*b;
 
   /* Machines visibles dans la scène */
-  const sheet=new Image(),sheet2=new Image();let sheetReady=false,sheetsLoaded=0;const onSheet=()=>{if(++sheetsLoaded>=2)sheetReady=true;spriteCache={}};sheet.onload=onSheet;sheet2.onload=onSheet;sheet.src='lunar-machines.png';sheet2.src='lunar-machines-2.png';
+  const sheet=new Image(),sheet2=new Image();let sheetReady=false,sheetsLoaded=0;const onSheet=()=>{if(++sheetsLoaded>=2)sheetReady=true;spriteCache={}};sheet.onload=onSheet;sheet2.onload=onSheet;sheet.src='lunar-machines.webp';sheet2.src='lunar-machines-2.webp';
   let SPR={drill:[76,58,460,525],rover:[649,141,555,410],smelter:[34,717,559,469],assembler:[659,683,568,489],refinery:[74,79,488,473,2],massdriver:[670,75,549,485,2],reactor:[50,679,522,495,2],forge:[636,645,580,540,2]};
   let LIGHT={drill:[.23,.39],rover:[.59,.04],smelter:[.84,.11],assembler:[.37,.02],refinery:[.2,.36],massdriver:[.155,.35],reactor:[.85,.12],forge:[.47,.135]};
   let look={
@@ -1036,7 +1056,7 @@ html,body{height:100%}body{overflow:hidden}
   /* Financement : publicités récompensées et pack fondateur */
   const fmtDur=ms=>{const m=Math.max(1,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+' h '+pad(m%60):m+' min'};
   let adsReady=false;
-  if(MONETIZATION.adsenseClient){
+  if(MONETIZATION.adsenseClient&&!NATIVE){
     const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.dataset.adClient=MONETIZATION.adsenseClient;s.dataset.adFrequencyHint='120s';if(MONETIZATION.adTest)s.dataset.adbreakTest='on';
     s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(MONETIZATION.adsenseClient);document.head.appendChild(s);
     window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){window.adsbygoogle.push(o)};window.adConfig({preloadAdBreaks:'on',sound:'on'});adsReady=true;
@@ -1047,8 +1067,15 @@ html,body{height:100%}body{overflow:hidden}
     const end=ok=>{if(finished)return;finished=true;clearInterval(iv);dlg.close();done(ok)};
     btn.onclick=()=>end(true);$('adSkip').onclick=()=>end(false);dlg.oncancel=e=>{e.preventDefault();end(false)};
   };
+  let admobInit=null;
+  const admobReward=async()=>{
+    const A=PLUGINS.AdMob,adId=MONETIZATION.admobRewarded[window.Capacitor.getPlatform()];
+    if(!admobInit)admobInit=(async()=>{await A.initialize({initializeForTesting:MONETIZATION.admobTest});try{const c=await A.requestConsentInfo();if(c.isConsentFormAvailable&&c.status==='REQUIRED')await A.showConsentForm()}catch{}})();
+    await admobInit;await A.prepareRewardVideoAd({adId,isTesting:MONETIZATION.admobTest});const item=await A.showRewardVideoAd();return !!item;
+  };
   const watchAd=name=>new Promise(resolve=>{
     if(shop.founder){resolve(true);return}
+    if(NATIVE&&PLUGINS.AdMob){admobReward().then(resolve,()=>{notice('Aucune publicité disponible pour le moment');resolve(false)});return}
     if(adsReady&&window.adBreak){let ok=false;window.adBreak({type:'reward',name,beforeReward(show){show()},adViewed(){ok=true},adDismissed(){ok=false},adBreakDone(info){if(!ok&&info&&info.breakStatus!=='dismissed')notice('Aucune publicité disponible pour le moment');resolve(ok)}});return}
     if(MONETIZATION.demo){demoAd(resolve);return}
     notice('Aucune publicité disponible pour le moment');resolve(false);
@@ -1087,7 +1114,7 @@ html,body{height:100%}body{overflow:hidden}
   $('shopClose').addEventListener('click',()=>$('shopDialog').close());
   $('shopDialog').addEventListener('click',e=>{if(e.target===$('shopDialog')){$('shopDialog').close();return}const b=e.target.closest('button[data-offer]');if(b)runOffer(b.dataset.offer,b)});
   $('offlineNotice').addEventListener('click',e=>{const b=e.target.closest('button[data-offer]');if(b)runOffer('offline',b);else e.currentTarget.classList.remove('show')});setTimeout(()=>$('offlineNotice').classList.remove('show'),25000);
-  $('founderButton').addEventListener('click',()=>{if(shop.founder)return;if(MONETIZATION.founderPaymentUrl){location.href=MONETIZATION.founderPaymentUrl;return}if(MONETIZATION.demo){grantFounder();updateShop();return}notice('Le soutien n’est pas encore disponible')});
+  $('founderButton').addEventListener('click',()=>{if(shop.founder)return;if(MONETIZATION.founderPaymentUrl&&!NATIVE){location.href=MONETIZATION.founderPaymentUrl;return}if(MONETIZATION.demo){grantFounder();updateShop();return}notice('Le soutien n’est pas encore disponible')});
 
 
 
@@ -1155,12 +1182,12 @@ html,body{height:100%}body{overflow:hidden}
     for(let i=pts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}
     const out={};let p=0;for(const [id,cap] of ids){out[id]=[];for(let k=0;k<cap;k++)out[id].push(pts[(p++)%pts.length])}return out;
   };
-  const WORLDS=[{id:'lune',name:'Lune',accent:'#d8f278',trait:'',mod:{},art:'lunar-workshop.png',alt:'Atelier de réparation, rover et dôme sous la Terre, au bord du cratère Shackleton',caption:'Shackleton · Secteur de réparation',stars:true,machines,facilities:facilities.map((f,i)=>({...f,label:['Atelier','Relais','Dôme','Ascenseur'][i]})),imgSites,sectors,IMG:{...IMG},...MOON_SCENE,road:.752,convoy:.712,sheets:['lunar-machines.png','lunar-machines-2.png'],req:0}];
+  const WORLDS=[{id:'lune',name:'Lune',accent:'#d8f278',trait:'',mod:{},art:'lunar-workshop.webp',alt:'Atelier de réparation, rover et dôme sous la Terre, au bord du cratère Shackleton',caption:'Shackleton · Secteur de réparation',stars:true,machines,facilities:facilities.map((f,i)=>({...f,label:['Atelier','Relais','Dôme','Ascenseur'][i]})),imgSites,sectors,IMG:{...IMG},...MOON_SCENE,road:.752,convoy:.712,sheets:['lunar-machines.webp','lunar-machines-2.webp'],req:0}];
   for(const d of WDATA){
-    const ms=d.machines.map(([name,short],i)=>{const wk=WORLDS.length,PK=Math.pow(8,wk),RK=Math.pow(3,wk),[cs0,cp0,res,rate0,cons0,unl0,cycle,dr]=STATS[i],cs=cs0*PK,cp=cp0*PK,rate=rate0*RK,cons=cons0*RK,unl=unl0*PK,sp=SHAPE[i][0];return {id:d.id+i,name,short,detail:res==='scrap'?'+'+nfr(rate)+' '+RES[d.id][0]+' / s par unité':'+'+nfr(rate)+' '+RES[d.id][1]+' / s · mange '+nfr(cons)+' '+RES[d.id][0]+' et '+nfr(cons*impK(WORLDS.length))+' '+RES[WORLDS[WORLDS.length-1].id][1]+' / s',costScrap:cs,costParts:cp,resource:res,rate,consumes:cons||undefined,unlockedAt:unl,cycle,drones:dr||undefined,icon:['worlds/'+d.id+'-'+sp[0]+'.png',ICON_POS[+sp[1]]]}});
+    const ms=d.machines.map(([name,short],i)=>{const wk=WORLDS.length,PK=Math.pow(8,wk),RK=Math.pow(3,wk),[cs0,cp0,res,rate0,cons0,unl0,cycle,dr]=STATS[i],cs=cs0*PK,cp=cp0*PK,rate=rate0*RK,cons=cons0*RK,unl=unl0*PK,sp=SHAPE[i][0];return {id:d.id+i,name,short,detail:res==='scrap'?'+'+nfr(rate)+' '+RES[d.id][0]+' / s par unité':'+'+nfr(rate)+' '+RES[d.id][1]+' / s · mange '+nfr(cons)+' '+RES[d.id][0]+' et '+nfr(cons*impK(WORLDS.length))+' '+RES[WORLDS[WORLDS.length-1].id][1]+' / s',costScrap:cs,costParts:cp,resource:res,rate,consumes:cons||undefined,unlockedAt:unl,cycle,drones:dr||undefined,icon:['worlds/'+d.id+'-'+sp[0]+'.webp',ICON_POS[+sp[1]]]}});
     const lk={};ms.forEach((m,i)=>{const [sp,kind,h,cap,fx]=SHAPE[i];lk[m.id]={sprite:sp,kind,h,cap,fx,dc:d.dust,ac:d.accent,bob:i===0||i===6}});
     const statics=ms.filter((m,i)=>SHAPE[i][1]==='static').map(m=>[m.id,lk[m.id].cap]);
-    WORLDS.push({id:d.id,name:d.name,accent:d.accent,trait:d.trait,mod:d.mod,art:'worlds/'+d.id+'.png',alt:d.alt,caption:d.caption,stars:d.stars,machines:ms,facilities:d.facilities.map(([name,label],i)=>({name,label,cost:[12,90,420,1800][i]})),imgSites:d.sites.map(([u,v])=>({u,v})),sectors:d.sectors,IMG:{w:d.size[0],h:d.size[1],py:.55},SPR:d.spr,LIGHT:{},look:lk,slots:genSlots(d,statics),road:d.ground+.13,convoy:d.ground+.06,sheets:['worlds/'+d.id+'-a.png','worlds/'+d.id+'-b.png'],req:d.req});
+    WORLDS.push({id:d.id,name:d.name,accent:d.accent,trait:d.trait,mod:d.mod,art:'worlds/'+d.id+'.webp',alt:d.alt,caption:d.caption,stars:d.stars,machines:ms,facilities:d.facilities.map(([name,label],i)=>({name,label,cost:[12,90,420,1800][i]})),imgSites:d.sites.map(([u,v])=>({u,v})),sectors:d.sectors,IMG:{w:d.size[0],h:d.size[1],py:.55},SPR:d.spr,LIGHT:{},look:lk,slots:genSlots(d,statics),road:d.ground+.13,convoy:d.ground+.06,sheets:['worlds/'+d.id+'-a.webp','worlds/'+d.id+'-b.webp'],req:d.req});
   }
   const WORLD=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
   const W_KEYS=['scrap','parts','totalScrap','totalParts','counts','fused','facility','clickLevel','moon','exp','missionIndex','gen'];
@@ -1278,6 +1305,13 @@ html,body{height:100%}body{overflow:hidden}
   const frame=now=>{const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;updateCounters(dt);drawFx(dt,now/1000);requestAnimationFrame(frame)};
   requestAnimationFrame(frame);
   window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+  if(!NATIVE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  if(NATIVE&&PLUGINS.App)PLUGINS.App.addListener('backButton',()=>{
+    if($('adDialog').open)return;
+    const open=document.querySelector('dialog[open]');if(open){open.close();return}
+    if($('offlineNotice').classList.contains('show')){$('offlineNotice').classList.remove('show');return}
+    persist();PLUGINS.App.minimizeApp();
+  });
 })();
 
 </script>

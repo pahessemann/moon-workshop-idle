@@ -1,0 +1,20 @@
+{
+  "appId": "io.github.pahessemann.atelierlune",
+  "appName": "Atelier de la Lune",
+  "webDir": "www",
+  "backgroundColor": "#101820",
+  "android": {
+    "backgroundColor": "#101820"
+  },
+  "ios": {
+    "backgroundColor": "#101820",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
+  }
+}

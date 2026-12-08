@@ -7,7 +7,8 @@ Un jeu incrémental (idle game) qui se joue dans le navigateur. Vous remettez en
 - **10 mondes**, chacun avec son décor, ses 10 machines, ses 4 installations à réparer et sa propre ressource.
 - **Une vraie chaîne de production** : chaque monde consomme le produit du monde précédent. Trop d’usines et le stock s’épuise.
 - **Une partie sans fin** : plans orbitaux, recherche, agrandissements de base et 16 familles de succès à paliers.
-- **Un seul fichier** : HTML, CSS et JavaScript tiennent dans `index.html`. Aucune dépendance, aucune installation.
+- **Un seul fichier** : HTML, CSS et JavaScript tiennent dans `index.html`. Aucune dépendance pour jouer.
+- **Prêt pour le mobile** : installable depuis le navigateur, jouable sans réseau, et projets Android et iOS prêts à compiler.
 
 ## Jouer
 
@@ -201,14 +202,37 @@ Les réglages sont au début du script, dans `MONETIZATION` :
 2. **Paiement** : créer un lien de paiement Stripe à 4,99 €, régler sa redirection après paiement vers `index.html?soutien=merci`, puis le coller dans `founderPaymentUrl`.
 3. Passer `demo` à `false`. Tant qu’il vaut `true` et qu’aucun compte n’est branché, les publicités sont simulées par une fenêtre de 5 secondes et le pack fondateur s’active sans paiement, pour pouvoir tout tester.
 
+Dans l’application mobile, AdMob remplace AdSense et le paiement du store remplace Stripe. Voir [Application mobile](docs/application-mobile.md).
+
+## Application mobile
+
+Le même `index.html` sert au site et à l’application.
+
+- **Depuis le navigateur** : le jeu s’installe comme une application (Chrome sur Android, « Sur l’écran d’accueil » sur iPhone) et se rouvre sans réseau.
+- **Sur les stores** : `android/` et `ios/` sont des projets Capacitor 9, avec icône, écran de démarrage, bouton retour Android et publicités AdMob en mode test.
+
+```bash
+npm install
+npm run android   # prépare www/, synchronise et ouvre Android Studio
+```
+
+Le guide [docs/application-mobile.md](docs/application-mobile.md) détaille ce qui est prêt, les comptes à créer et la liste à suivre avant publication.
+
 ## Structure du projet
 
 ```text
 index.html             le jeu complet : HTML, CSS et JavaScript dans un seul fichier
-lunar-workshop.png     décor de la Lune
-lunar-machines.png     planche des machines lunaires (foreuse, rover, fonderie, convoi)
-lunar-machines-2.png   planche des machines lunaires (raffinerie, canon, réacteur, forge)
-worlds/                décors des neuf autres mondes (<monde>.png) et leurs planches de machines (<monde>-a.png, <monde>-b.png)
+lunar-workshop.webp    décor de la Lune
+lunar-machines.webp    planche des machines lunaires (foreuse, rover, fonderie, convoi)
+lunar-machines-2.webp  planche des machines lunaires (raffinerie, canon, réacteur, forge)
+worlds/                décors des neuf autres mondes (<monde>.webp) et leurs planches de machines (<monde>-a.webp, <monde>-b.webp)
+*.png                  sources d’origine des images, que le jeu ne charge plus
+manifest.webmanifest   fiche de l’application installable
+sw.js                  cache pour jouer sans réseau
+icons/                 icônes du site et de l’application installable
+assets/                sources des icônes et écrans de démarrage natifs
+android/, ios/         projets Capacitor
+scripts/build-www.mjs  copie dans www/ les fichiers embarqués par l’application
 docs/screenshots/      captures de ce README
 ```
 
@@ -226,6 +250,6 @@ docs/screenshots/      captures de ce README
 - **Mode démo actif** : `demo` vaut `true` dans le dépôt. Publicités et paiement restent simulés tant que les comptes ne sont pas branchés.
 - **Sauvegarde locale** : la partie vit dans le navigateur qui l’a créée. Elle ne se synchronise pas entre appareils, et vider les données du site l’efface.
 - **Téléphone à l’horizontale** : à 844 × 390, la liste des machines ne dispose que d’environ 77 pixels de hauteur. La vue verticale reste la plus confortable.
-- **Poids des images** : les décors et planches pèsent environ 66 Mo au total (de 2 à 3,3 Mo par fichier). Le premier chargement d’un monde peut prendre quelques secondes sur une connexion lente.
+- **Poids des images** : les décors et planches pèsent 10,4 Mo au total en WebP (de 200 à 650 Ko par fichier).
 - **Durée de jeu** : les 85 jours viennent d’un modèle de progression. Ils n’ont pas été mesurés sur de vraies parties.
 

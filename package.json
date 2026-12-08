@@ -1,0 +1,24 @@
+{
+  "name": "moon-workshop-idle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atelier de la Lune, idle game sur dix mondes, en version web et mobile",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "sync": "npm run build && npx cap sync",
+    "android": "npm run sync && npx cap open android",
+    "ios": "npm run sync && npx cap open ios",
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#101820' --iconBackgroundColorDark '#101820' --splashBackgroundColor '#101820' --splashBackgroundColorDark '#101820'"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^9.0.0",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}
